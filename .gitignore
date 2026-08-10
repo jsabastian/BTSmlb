@@ -1,0 +1,58 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.claude/
+.ipynb_checkpoints/
+
+# Trained model artifacts — clone retrains locally
+modeling/*.joblib
+modeling/*.keras
+modeling/*.h5
+modeling/*.npz
+
+# All generated/large data — rebuilt by `python run_pipeline.py`,
+# EXCEPT data/lookups/ and roster_master.json (shipped, see below)
+data/*
+!data/lookups/
+!data/roster_master.json
+
+# Personal performance history — not shipped
+prediction_log_*.csv
+
+# Experimental / retired code
+py/predict_hits_legacy.py
+py/predict_hits.py
+py/predict_hits_v1.py
+py/predict_hits_v2.py
+py/predict_hits_phase3.py
+py/predict_hits_rebuild.py
+py/predict_hits_rebuild_v1.py
+modeling/exp_*.py
+modeling/sweep_*.py
+modeling/optimize_*.py
+modeling/compare_*.py
+modeling/check_*.py
+modeling/audit_*.py
+
+# Retired trainers — build models the active pipeline no longer invokes.
+# Listed by exact filename ON PURPOSE: a glob like train_production_v*
+# or rebuild_embedding_v2* would also swallow the active trainers whose
+# names differ only by suffix (…_opt_anyhit, …_v1_ba280, …_v2_anyhit).
+modeling/rebuild_embedding_v1_anyhit.py
+modeling/rebuild_embedding_v2.py
+modeling/rebuild_embedding_v2_starter.py
+modeling/train_phase3.py
+modeling/train_production_pa.py
+modeling/train_production_v1_anyhit.py
+modeling/train_production_v2_anyhit.py
+modeling/train_production_v2_starter.py
+optuna_*.db
+optuna_*_study.csv
+forward_selection_*
+
+# Editor / assistant config — dropped per decision
+.vscode/
+*.code-workspace
+.github/

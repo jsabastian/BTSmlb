@@ -1,0 +1,49 @@
+# BTSmlb - MLB Batter Hit Prediction
+# Requires Python >= 3.11
+#
+# Version floors are anchored to the versions this project is developed
+# against; upper bounds cap the next major.
+
+# Data acquisition
+MLB-StatsAPI>=1.7,<2.0
+pybaseball>=2.2,<3.0
+
+# Core data stack
+pandas>=2.1,<3.0
+numpy>=1.26,<2.0
+pyarrow>=14.0,<25.0
+
+# Acceleration
+numba>=0.59,<1.0
+
+# ML - classical
+scikit-learn>=1.4,<2.0
+xgboost>=2.0,<3.0
+lightgbm>=4.0,<5.0
+scipy>=1.12,<2.0
+joblib>=1.3,<2.0
+
+# ML - deep learning
+# Keras 3 running on the PyTorch backend. Every Keras module in this repo
+# sets KERAS_BACKEND="torch" at import time, so torch is required and
+# TensorFlow is not used at all.
+keras>=3.13,<4.0
+torch>=2.11,<3.0
+
+# Hyperparameter search (modeling/ sweeps)
+optuna>=4.8,<5.0
+
+# Visualization
+matplotlib>=3.8,<4.0
+plotly>=5.18,<6.0
+seaborn>=0.13,<1.0
+
+# Dashboard
+dash>=4.1,<5.0
+dash-ag-grid>=35.2,<36.0
+
+# Console / display
+rich>=13.0,<14.0
+
+# Notebook support
+nbformat>=5.9,<6.0
